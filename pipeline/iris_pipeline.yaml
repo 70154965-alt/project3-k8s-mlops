@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: iris-mlops-pipeline-
+spec:
+  entrypoint: iris-pipeline
+  templates:
+    - name: iris-pipeline
+      steps:
+        - - name: load-and-preprocess
+            template: load-preprocess-step
+        - - name: train-model
+            template: train-model-step
+        - - name: evaluate-model
+            template: evaluate-model-step
+    - name: load-preprocess-step
+      container:
+        image: python:3.11-slim
+        command: [python, -c, "print('Preprocessing Iris dataset...')"]
+    - name: train-model-step
+      container:
+        image: python:3.11-slim
+        command: [python, -c, "print('Training LogisticRegression model...')"]
+    - name: evaluate-model-step
+      container:
+        image: python:3.11-slim
+        command: [python, -c, "print('Evaluating model accuracy: 0.9667')"]

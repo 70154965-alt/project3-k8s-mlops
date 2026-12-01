@@ -1,0 +1,23 @@
+artifact_path: /home/thinkpad/k8s-mlops-deployment/mlruns/1/models/m-dc330a0784964329a8f47e002d18a7a2/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-dc330a0784964329a8f47e002d18a7a2
+model_size_bytes: 9045
+model_uuid: m-dc330a0784964329a8f47e002d18a7a2
+prompts: null
+run_id: 8d58f82da00f492a9d49357566621cf3
+utc_time_created: '2026-12-01 11:43:47.453632'
